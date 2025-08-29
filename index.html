@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Les Vrais Noobs — PRO 🍻</title>
+  <link rel="icon" href="favicon.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-neon">
+  <!-- Splash -->
+  <div id="splash">
+    <img src="logo.png" class="splash-logo" alt="logo" />
+    <h1 class="splash-title">Les Vrais Noobs</h1>
+    <p class="splash-subtitle">La soirée parfaite</p>
+  </div>
+
+  <header class="appbar glass">
+    <div class="appbar-left">
+      <img src="logo.png" class="logo" alt="logo" />
+      <div class="titles">
+        <h1>Les Vrais Noobs</h1>
+        <small>La soirée parfaite</small>
+      </div>
+    </div>
+    <div class="appbar-right">
+      <select id="themeSelect" title="Thème">
+        <option value="theme-neon" selected>Néon</option>
+        <option value="theme-tropical">Tropical</option>
+        <option value="theme-gold">Gold</option>
+      </select>
+      <button id="installBtn" class="chip">Installer</button>
+      <button id="resetBtn" class="chip ghost">Reset</button>
+    </div>
+  </header>
+
+  <main id="app" class="container hidden">
+    <!-- Players -->
+    <section class="card-section">
+      <h2>👥 Joueurs</h2>
+      <div class="row">
+        <input id="playerName" class="input" placeholder="Prénom" />
+        <input id="playerAvatar" class="input" placeholder="Avatar (emoji)" />
+        <button id="addPlayerBtn" class="btn">+ Ajouter</button>
+        <button id="autoTeamsBtn" class="btn ghost">Auto équipes</button>
+      </div>
+      <div id="playerList" class="pill-list"></div>
+    </section>
+
+    <!-- Mode -->
+    <section class="card-section">
+      <h2>🎮 Mode de jeu</h2>
+      <div class="row nowrap">
+        <button data-mode="classique" class="chip active">Classique</button>
+        <button data-mode="duo" class="chip">Duo ❤️</button>
+        <button data-mode="equipe" class="chip">Équipe 🥂</button>
+        <div class="spacer"></div>
+        <label class="chip ghost">⏱️ Shot timer:
+          <select id="shotTimer">
+            <option value="0">Off</option>
+            <option value="300000">5 min</option>
+            <option value="600000">10 min</option>
+            <option value="900000">15 min</option>
+          </select>
+        </label>
+      </div>
+      <div id="teams" class="teams"></div>
+    </section>
+
+    <!-- Categories -->
+    <section class="card-section">
+      <h2>🔥 Catégories</h2>
+      <div class="row">
+        <button data-cat="soft" class="chip active">Soft</button>
+        <button data-cat="hot" class="chip">Hot</button>
+        <button data-cat="ultra" class="chip">Ultra Spicy</button>
+        <button data-cat="custom" class="chip">Custom</button>
+      </div>
+      <div class="row">
+        <input id="customCardInput" class="input grow" placeholder="Ta carte perso (question/action)..." />
+        <button id="addCustomBtn" class="btn">Ajouter à Custom</button>
+      </div>
+    </section>
+
+    <!-- Game Area -->
+    <section class="card-section">
+      <h2>🎲 Jeu</h2>
+      <div id="card" class="game-card">
+        <div class="card-face card-front">Clique sur Lancer !</div>
+        <div class="card-face card-back"></div>
+      </div>
+      <div class="row">
+        <button id="nextBtn" class="btn big">🎴 Lancer</button>
+        <button id="refuseBtn" class="btn ghost">Refuser 🍺</button>
+        <button id="endBtn" class="btn ghost">Fin de partie</button>
+      </div>
+      <div class="row">
+        <button id="spinBottleBtn" class="chip">🍾 Spin the Bottle</button>
+        <button id="rpsBtn" class="chip">✊✋✌️ P-F-C</button>
+        <button id="musicBtn" class="chip">🎶 Gage musical</button>
+      </div>
+      <canvas id="confetti"></canvas>
+    </section>
+
+    <!-- Scores -->
+    <section class="card-section">
+      <h2>🏆 Scoreboard</h2>
+      <div id="scores" class="scores"></div>
+    </section>
+  </main>
+
+  <!-- Modals -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="closeModal" class="close">✖</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- End Stats -->
+  <div id="endScreen" class="modal hidden">
+    <div class="modal-content">
+      <h2>👑 Roi/Reine de la soirée</h2>
+      <div id="podium" class="podium"></div>
+      <button id="restartBtn" class="btn">Rejouer</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="sw-reg.js"></script>
+</body>
+</html>
